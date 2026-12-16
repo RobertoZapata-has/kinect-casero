@@ -8,6 +8,7 @@ Tu cuerpo es el joystick. El celu te mira con la cámara de adelante, detecta 33
 - **Celu:** escanealo, tocá **Activar cámara** y apoyá el celu a 2 o 3 metros, que se te vea entero.
 - **Segundo jugador:** el QR chiquito de la esquina de la tele.
 - **Sin tele:** `#solo` hace todo en un mismo aparato (cámara + juego), para probar.
+- **Instalar:** botón "Instalar en el celu" en la portada (queda como app, con ícono propio).
 
 ## Gestos
 - **Manos arriba 1 segundo:** empieza el desafío (y la revancha).

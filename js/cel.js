@@ -1,6 +1,7 @@
 import { unirse } from './net.js';
 import { abrirCamara, crearDetector, seguir, empaquetar, mantenerPantalla } from './pose.js';
 import { esqueleto } from './dibujo.js';
+import { botonInstalar } from './instalar.js';
 
 export function start(app) {
   const q = new URLSearchParams(location.hash.split('?')[1] || '');
@@ -16,10 +17,12 @@ export function start(app) {
         <p>El celu te mira con la cámara de adelante y manda tus movimientos a la tele. La imagen no sale del celu: solo viajan los puntos del cuerpo.</p>
         <button class="btn" id="go">Activar cámara</button>
         <p class="cargando" id="carg"></p>
+        <div id="inst"></div>
       </div>
     </div>`;
   const $ = id => document.getElementById(id);
   const v = $('v'), o = $('o'), octx = o.getContext('2d');
+  botonInstalar($('inst'));
   let color = '#3DF5FF', conectado = false, bienvenido = false;
 
   const red = unirse(codigo, {

@@ -3,6 +3,7 @@ import { abrirCamara, crearDetector, seguir, mantenerPantalla } from './pose.js'
 import { Jugador, dibujarTodo } from './juego.js';
 import { esqueleto } from './dibujo.js';
 import { activarSonido } from './sonido.js';
+import { botonInstalar } from './instalar.js';
 
 export function start(app) {
   app.innerHTML = `
@@ -14,11 +15,13 @@ export function start(app) {
         <p>Modo prueba: la cámara y el juego en este mismo aparato. Apoyalo a 2 o 3 metros, mirándote, y que se te vea el cuerpo entero.</p>
         <button class="btn" id="go">Activar cámara</button>
         <p class="cargando" id="carg"></p>
+        <div id="inst"></div>
       </div>
     </div>`;
   const $ = id => document.getElementById(id);
   const c = $('c'), ctx = c.getContext('2d'), v = $('v'), o = $('o'), octx = o.getContext('2d');
   const j = new Jugador(0);
+  botonInstalar($('inst'));
 
   function medir() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
