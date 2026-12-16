@@ -1,0 +1,52 @@
+:root{--bg1:#0B1026;--bg2:#1C1342;--naranja:#FF8A3D;--violeta:#C77DFF;--cian:#3DF5FF;--muted:#A9B1D6;--panel:#161C3A}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{position:fixed;inset:0}
+button{font:inherit;cursor:pointer;border:0}
+
+/* portada */
+.portada{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.logo{font-weight:900;font-size:clamp(48px,12vw,110px);line-height:.95;letter-spacing:-1px}
+.logo span{color:var(--naranja);display:block}
+.portada p{color:var(--muted);max-width:520px;font-size:18px;line-height:1.4}
+.btn{background:var(--naranja);color:#1A1030;font-weight:800;font-size:20px;padding:16px 26px;border-radius:999px;min-width:260px}
+.btn.sec{background:transparent;color:#fff;border:2px solid #3A4270}
+.btn:focus-visible{outline:4px solid var(--cian);outline-offset:3px}
+
+/* tele */
+.tv{position:fixed;inset:0;background:#000}
+.tv canvas{width:100%;height:100%;object-fit:contain;display:block}
+.espera{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6vw;background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+.espera .qr{background:#fff;padding:18px;border-radius:24px;width:30vw;max-width:420px}
+.espera .qr svg{width:100%;height:auto;display:block}
+.espera h1{font-size:5vw;font-weight:900;line-height:1}
+.espera h1 span{color:var(--naranja)}
+.espera ol{margin-top:2.5vw;font-size:1.9vw;color:var(--muted);line-height:1.7;padding-left:1.3em}
+.espera .codigo{margin-top:2vw;font-size:2vw;color:var(--muted)}
+.espera .codigo b{color:var(--cian);letter-spacing:.2em;font-size:3vw}
+.qrmini{position:absolute;right:1.2vw;bottom:1.2vw;background:#fff;padding:8px;border-radius:12px;width:9vw;opacity:.9}
+.qrmini svg{width:100%;height:auto;display:block}
+.qrmini small{display:block;color:#1A1030;font-size:.8vw;text-align:center;font-weight:700;margin-top:2px}
+.estado{position:absolute;left:1vw;bottom:.8vw;color:var(--muted);font-size:.9vw;opacity:.7}
+
+/* celu */
+.cel{position:fixed;inset:0;background:#000}
+.cel video,.cel canvas.over{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cel .top{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center}
+.pill{background:rgba(11,16,38,.82);padding:10px 18px;border-radius:999px;font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#888}
+.dot.ok{background:#3DF58A}.dot.wait{background:#FFC53D}.dot.err{background:#FF4D6A}
+.cel .tip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;background:rgba(11,16,38,.82);padding:12px 16px;border-radius:18px;font-size:16px;line-height:1.35}
+.cel .inicio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+.cel .inicio h2{font-size:30px;font-weight:900}
+.cel .inicio p{color:var(--muted);font-size:17px;line-height:1.4;max-width:420px}
+
+/* solo */
+.solo{position:fixed;inset:0;background:#000}
+.solo canvas.juego{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.solo .pip{position:absolute;right:10px;bottom:10px;width:24vmin;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:3px solid #2B3157;background:#000}
+.solo .pip video,.solo .pip canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.solo .inicio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+.solo .inicio p{color:var(--muted);font-size:17px;line-height:1.4;max-width:440px}
+.cargando{color:var(--cian);font-weight:700}
